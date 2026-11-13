@@ -19,8 +19,9 @@ source ranges, literal requirements and workflows other than this example before
    python W --project P start T --init --request "TASK" --workflow code --output project:out.json --check json
    Use --init only for a new single-root project; existing state is preserved. Multi-root setup uses manual init.
    Read the inline context returned by start completely. Do not reread its context_path, run doctor routinely,
-   or repeat pack without a change. --host claude/codex references rules that host already loaded;
-   default is conservative. Use --host none if rules are absent from chat.
+   or repeat pack without a change. --host defaults to the detected host (claude if CLAUDECODE=1, codex if
+   CODEX_THREAD_ID is set, else none); that host's own instruction file is referenced by path and hash, not repeated.
+   --host none forces every policy to be inlined; use it if the project rules are absent from the chat.
 2. Work and inspect the artifact. Check file size first; use scoped searches for large logs.
    Run the real checks and inspect their output; save a UTF-8 check.log. Native commands can do this
    in one call. Keep short output direct; archive/retrieve long output only when needed.

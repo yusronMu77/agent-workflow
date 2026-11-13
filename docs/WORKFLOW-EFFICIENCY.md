@@ -21,8 +21,10 @@ Add `start --init` only when initializing a new single-root project is within sc
 Existing state is preserved. Multi-root projects use explicit manual `init` first.
 `start` adds the `capture_exit_zero` gate and returns complete compact context inline;
 do not read `context_path` again unless the inline response was incomplete.
-`--host codex|claude` references rules already in the host context; use `--host none`
-when that is not established. Mandatory rules are never summarized or trimmed.
+`--host` defaults to the detected host (`claude` if `CLAUDECODE=1`, `codex` if
+`CODEX_THREAD_ID` is set, otherwise `none`); that host's own instruction file is referenced
+by path and hash. `--host none` forces every policy inline; use it when the rules are absent
+from the chat. Mandatory rules are never summarized or trimmed.
 
 `finish` archives the supplied log, binds an explicit final review to the current
 output hash, and calls the normal verifier. Exit code is caller-reported, not an

@@ -11,7 +11,7 @@ mencatat apa yang sudah disetel untuk Claude Code dan apa yang belum.
 | Pemanggilan | Eksplisit lewat `/agent-workflow`, atau implisit bila model menilai deskripsi cocok. Deskripsi sengaja menyebut kapan **tidak** dipakai (pertanyaan, lookup, edit satu langkah). Uji runtime kecil memanggil skill pada resume dan tidak pada pertanyaan/edit kecil; precision/recall luas belum diukur. |
 | Eksekusi | Chat Claude yang sedang berjalan menjadi executor; `wf.py` dipanggil lewat tool Bash. Tidak ada MCP atau model tambahan. |
 | Pack | `CLAUDE.md` dimuat Claude Code sendiri, jadi `pack` mencantumkannya sebagai referensi (path, sha256, ukuran) dan tidak menyalin isinya. `AGENTS.md` tetap disalin karena Claude Code tidak memuatnya. |
-| Deteksi host | `CLAUDECODE=1` pada terminal Claude Code memilih `--host claude`. Host lain atau variabel tidak ada → semua instruksi disalin (`none`). |
+| Deteksi host | Tanpa `--host`, `CLAUDECODE=1` pada terminal Claude Code memilih `claude` (tidak perlu menambah `--host claude`). `CODEX_THREAD_ID` memilih `codex`; tanpa keduanya → semua instruksi disalin (`none`). `AGENT_WORKFLOW_HOST` menimpa deteksi. |
 | Drift | Hash `CLAUDE.md` tetap diperiksa sebelum pack dan operasi lain. Perubahan di tengah task ditangani dengan `rebind`. |
 
 Gunakan `pack --host none` bila chat dimulai di luar folder project (Claude Code tidak memuat
